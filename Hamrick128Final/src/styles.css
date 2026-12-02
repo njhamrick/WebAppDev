@@ -1,25 +1,81 @@
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f5;
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 0 16px;
+    font-family: Georgia, serif;
+    background-color: #201a2c;
+    color: #eee6f5;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #d9c6eb;
+    font-size: 36px;
+}
+
+header p {
+    color: #b9a2d0;
+    font-size: 16px;
+}
+
+h2 {
+    color: #d9c6eb;
+    font-size: 24px;
 }
 
 .add-box {
-  margin-bottom: 20px;
+    background-color: #443354;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    color: #eee6f5;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 input {
-  padding: 8px;
-  font-size: 16px;
-  width: 70%;
+    padding: 12px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #201a2c;
+    color: #eee6f5;
+    border: 1px solid #806598;
+    border-radius: 8px;
+}
+
+input::placeholder {
+    color: #b9a2d0;
 }
 
 button {
-  padding: 8px 12px;
-  font-size: 16px;
-  cursor: pointer;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #806598;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #b9a2d0;
+    color: #201a2c;
+}
+
+input:hover {
+    border-color: #d9c6eb;
 }
 
 ul {
@@ -28,12 +84,44 @@ ul {
 }
 
 li {
-  background-color: white;
-  padding: 12px;
-  margin-bottom: 8px;
-  border-radius: 6px;
+    background-color: #443354;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #806598;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 li span {
-  margin-right: 12px;
+    margin-right: 12px;
+    color: #eee6f5;
+    font-size: 18px;
+    flex: 1;
 }
+
+@media (max-width: 600px) {
+    body {
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    li {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Citations
+ BroCode:
+ https://www.youtube.com/watch?v=pkNdQ7TmxIw
+ https://www.youtube.com/watch?v=GteJWhCikCk&t=179s
+
+ Web Dev Simplified:
+ https://www.youtube.com/watch?v=yU7jJ3NbPdA
+*/

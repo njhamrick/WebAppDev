@@ -3,19 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Items</title>
+  <title>Between the Covers</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>My Items</h1>
+  <header>
+    <h1>Between the Covers</h1>
+    <p>A personal library for keeping track of my favorite books, authors, and series.</p>
+  </header>
+  <main>
+    <div class="add-box">
+      <label for="title-input">Book Title:</label>
+      <input type="text" id="title-input" placeholder="Enter book title...">
 
-  <div class="add-box">
-    <input type="text" id="title-input" placeholder="Type a new item...">
-    <button onclick="addItem()">Add</button>
-  </div>
+      <label for="author-input">Author:</label>
+      <input type="text" id="author-input" placeholder="Enter author name...">
 
-  <ul id="item-list"></ul>
-
+      <button onclick="addItem()">Add Book</button>
+    </div>
+    <h2>My Library</h2>
+    <ul id="item-list"></ul>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>
