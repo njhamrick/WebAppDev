@@ -1,5 +1,5 @@
-// READ: sends back every item in the database.
-// The browser calls this at /api/get-items
+// READ: sends back every book in the database.
+// The browser calls this at /api/get-items.
 
 import { getDatabase } from "@netlify/database";
 

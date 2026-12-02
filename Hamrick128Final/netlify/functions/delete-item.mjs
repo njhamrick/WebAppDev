@@ -1,5 +1,5 @@
-// DELETE: removes one item from the database.
-// The browser calls this at /api/delete-item and sends { id: 5 }
+// DELETE: removes one book from the database.
+// The browser sends the book ID to /api/delete-item.
 
 import { getDatabase } from "@netlify/database";
 
@@ -10,7 +10,7 @@ export default async function handler(req) {
 
   await db.sql`DELETE FROM items WHERE id = ${data.id}`;
 
-  return Response.json({ message: "Item deleted" });
+  return Response.json({ message: "Book deleted" });
 }
 
 export const config = { path: "/api/delete-item" };

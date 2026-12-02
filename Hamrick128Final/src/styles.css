@@ -102,6 +102,13 @@ li span {
     flex: 1;
 }
 
+.book-info small {
+    display: block;
+    color: #b9a2d0;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
 @media (max-width: 600px) {
     body {
         margin: 20px auto;
