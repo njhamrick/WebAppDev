@@ -117,6 +117,15 @@ li span {
     margin-top: 8px;
 }
 
+/* Individual rating stars */
+.star {
+    color: #806598;
+}
+
+.star.on {
+    color: #e5c477;
+}
+
 @media (max-width: 600px) {
     body {
         margin: 20px auto;
@@ -139,4 +148,7 @@ li span {
 
  Web Dev Simplified:
  https://www.youtube.com/watch?v=yU7jJ3NbPdA
+
+ AliCodeDaily:
+ https://www.youtube.com/shorts/Lijyh5a0xmE
 */

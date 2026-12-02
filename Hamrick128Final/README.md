@@ -1,3 +1,71 @@
+# Between the Covers
+
+## Application Description
+
+Between the Covers is a personal library web application
+designed to keep track of my favorite books, authors,
+series, book numbers, and ratings. I chose this theme
+because I enjoy reading and wanted to create an application
+that reflects one of my personal interests.
+
+The application features a custom midnight purple color
+scheme and a layout for both desktop and
+mobile devices.
+
+## Additional Database Fields
+
+The original application only stored an item's ID and
+title. I expanded the existing database table by adding
+four additional columns:
+
+| Column | Data Type | Purpose |
+
+| author | TEXT | Stores the author's name |
+| series | TEXT | Stores the book's series |
+| book_number | INTEGER | Stores the book's position in a series |
+| rating | INTEGER | Stores a rating from 1 to 5 |
+
+The title and author are required fields. The series,
+book number, and rating are optional.
+
+## Application Features
+
+- Add books to a personal library.
+- Display saved books and their information.
+- Edit existing book information.
+- Delete books from the library.
+- Display ratings using gold stars.
+- Validate user input on the frontend and backend.
+- Store book information in a persistent database.
+- Support desktop and mobile screen sizes.
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- SQL
+- PostgreSQL
+- Netlify Functions
+- Netlify Database
+- GitHub
+
+## Deployed Website
+
+[Between the Covers](https://betwwen-the-covers.netlify.app/)
+
+## Known Issues and Limitations
+
+There are no known issues.
+
+Editing a book currently requires the user to reenter
+all book information through JavaScript prompts.
+
+Books are currently displayed in database ID order.
+
+---
+
+
 # CRUD Starter
 **CISW 128 — Talamantes**
 
