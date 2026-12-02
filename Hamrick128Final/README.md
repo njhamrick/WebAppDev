@@ -63,6 +63,29 @@ all book information through JavaScript prompts.
 
 Books are currently displayed in database ID order.
 
+
+
+
+## References
+
+The following resources were used as references throughout
+the development and customization of this website
+
+- Course lecture notes and examples
+- Provided CRUD application starter code
+- Bro Code - https://www.youtube.com/watch?v=pkNdQ7TmxIw
+- Bro Code - https://www.youtube.com/watch?v=GteJWhCikCk&t=179s
+- Web Dev Simplified - https://www.youtube.com/watch?v=yU7jJ3NbPdA
+- AliCodeDaily - https://www.youtube.com/shorts/Lijyh5a0xmE
+
+
+
+
+
+
+
+
+
 ---
 
 
