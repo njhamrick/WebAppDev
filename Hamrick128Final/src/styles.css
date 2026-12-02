@@ -109,6 +109,14 @@ li span {
     margin-top: 5px;
 }
 
+/* Book rating styling */
+.book-info .book-rating {
+    color: #e5c477;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
 @media (max-width: 600px) {
     body {
         margin: 20px auto;

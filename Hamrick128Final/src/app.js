@@ -12,7 +12,6 @@
 async function loadItems() {
     const response = await fetch("/api/get-items");
     const items = await response.json();
-
     const list = document.getElementById("item-list");
     list.innerHTML = "";
 
@@ -31,26 +30,69 @@ async function loadItems() {
         const author = document.createElement("small");
         author.textContent = item.author || "Unknown Author";
         bookInfo.appendChild(author);
+
+        const series = document.createElement("small");
+        series.textContent = item.series || "Standalone";
+        bookInfo.appendChild(series);
+
+        const bookNumber = document.createElement("small");
+        bookNumber.textContent = item.book_number
+            ? "Book " + item.book_number
+            : "";
+        bookInfo.appendChild(bookNumber);
+
+        const rating = document.createElement("small");
+        rating.textContent = item.rating
+            ? "★".repeat(item.rating) + "☆".repeat(5 - item.rating)
+            : "Not rated";
+        rating.className = "book-rating";
+        bookInfo.appendChild(rating);
     }
 }
 
 
-// CREATE: add a new book using the title and author inputs.
+// CREATE: add a new book using the input fields.
 async function addItem() {
     const titleInput = document.getElementById("title-input");
     const authorInput = document.getElementById("author-input");
+    const seriesInput = document.getElementById("series-input");
+    const bookNumberInput = document.getElementById("book-number-input");
+    const ratingInput = document.getElementById("rating-input");
 
     const title = titleInput.value;
     const author = authorInput.value;
+    const series = seriesInput.value;
+    const bookNumber = bookNumberInput.value === ""
+        ? null : Number(bookNumberInput.value);
+    const rating = ratingInput.value === ""
+        ? null : Number(ratingInput.value);
 
     if (title === "" || author === "") {
         alert("Please enter both a book title and author!");
         return;
     }
 
+    if (bookNumber !== null && 
+        (!Number.isInteger(bookNumber) || bookNumber < 1)) {
+        alert("Please enter a valid book number!");
+        return;
+    }
+
+    if (rating !== null && 
+        (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
+        alert("Please enter a rating between 1 and 5!");
+        return;
+    }
+
     const response = await fetch("/api/add-item", {
         method: "POST",
-        body: JSON.stringify({ title: title, author: author }),
+        body: JSON.stringify({
+            title: title,
+            author: author,
+            series: series,
+            book_number: bookNumber,
+            rating: rating
+        }),
     });
 
     if (!response.ok) {
@@ -60,11 +102,14 @@ async function addItem() {
 
     titleInput.value = "";
     authorInput.value = "";
+    seriesInput.value = "";
+    bookNumberInput.value = "";
+    ratingInput.value = "";
+
     loadItems();
 }
 
-
-// UPDATE: ask for a new title and author, then save them.
+// UPDATE: ask for new book details, then save them.
 async function editItem(id) {
     const newTitle = prompt("Enter the new book title:");
 
@@ -78,12 +123,51 @@ async function editItem(id) {
         return;
     }
 
+    const newSeries = prompt("Enter the series name (optional):");
+
+    if (newSeries === null) {
+        return;
+    }
+
+    const bookNumberInput = prompt("Enter the book number (optional):");
+
+    if (bookNumberInput === null) {
+        return;
+    }
+
+    const newBookNumber = bookNumberInput === ""
+        ? null : Number(bookNumberInput);
+
+    if (newBookNumber !== null &&
+        (!Number.isInteger(newBookNumber) || newBookNumber < 1)) {
+        alert("Please enter a valid book number!");
+        return;
+    }
+
+    const ratingInput = prompt("Enter a rating from 1 to 5 (optional):");
+
+    if (ratingInput === null) {
+        return;
+    }
+
+    const newRating = ratingInput === ""
+        ? null : Number(ratingInput);
+
+    if (newRating !== null &&
+        (!Number.isInteger(newRating) || newRating < 1 || newRating > 5)) {
+        alert("Please enter a rating between 1 and 5!");
+        return;
+    }
+
     const response = await fetch("/api/update-item", {
         method: "POST",
         body: JSON.stringify({
             id: id,
             title: newTitle,
-            author: newAuthor
+            author: newAuthor,
+            series: newSeries,
+            book_number: newBookNumber,
+            rating: newRating
         }),
     });
 
@@ -94,7 +178,6 @@ async function editItem(id) {
 
     loadItems();
 }
-
 
 // DELETE: remove a book from the library.
 async function deleteItem(id) {
@@ -115,5 +198,6 @@ async function deleteItem(id) {
     loadItems();
 }
 
-// Display the library as soon as the page opens.
+
+// Show the library as soon as the page opens
 loadItems();
