@@ -58,6 +58,7 @@ async function loadItems() {
 
     bookInfo.appendChild(rating);
   }
+}
 
 
   // CREATE: add a new book using the input fields.
